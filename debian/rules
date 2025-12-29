@@ -7,7 +7,7 @@ export DEB_BUILD_MAINT_OPTIONS=hardening=+all
 	dh $@
 
 override_dh_auto_configure:
-	./autogen.sh
+	sh ./autogen.sh
 	dh_auto_configure -- \
 		--disable-silent-rules \
 		--enable-kill-on-sigterm \

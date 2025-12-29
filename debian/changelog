@@ -1,3 +1,9 @@
+gooroom-greeter (5.0.0+grm5~alpha1) unstable; urgency=medium
+
+  * Rebuild for gooroom-5.0
+
+ -- jongkyung.woo <jkwoo@gooroom.kr>  Mon, 29 Dec 2025 14:16:47 +0900
+
 gooroom-greeter (4.2.0+grm4u1) unstable; urgency=medium
 
   [ cjheo ]
