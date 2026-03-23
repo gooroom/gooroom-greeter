@@ -2,6 +2,11 @@
 
 is_gis_exists() { grep -c '^gis:' /etc/passwd; }
 
+# 95_conf가 남아있으면 initial-setup이 아직 미완료 → gis 보존
+if [ -f /etc/lightdm/lightdm.conf.d/95_gooroom-initial-setup.conf ]; then
+	exit 0
+fi
+
 if is_gis_exists; then
 	/usr/sbin/userdel -rf gis
 fi
