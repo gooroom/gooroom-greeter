@@ -160,9 +160,7 @@ static gboolean
 start_systemd_service_for_tablet_mode (gboolean start)
 {
 	guint i = 0;
-	gchar **argv;
-	gboolean ret;
-	gchar *systemd_run, *cmd;
+	gboolean ret = FALSE;
 	const gchar *action;
 	GError *error = NULL;
 	const gchar *systemd_services[] = {
@@ -172,21 +170,20 @@ start_systemd_service_for_tablet_mode (gboolean start)
 	};
 
 	action = start ? "restart" : "stop";
-	systemd_run = g_find_program_in_path ("systemd-run");
 
+	/* Call systemctl directly instead of wrapping it in systemd-run:
+	 * a transient unit needs manage-units on an arbitrary unit name,
+	 * while a direct call lets polkit limit lightdm to these two units. */
 	for (i = 0; systemd_services[i] != NULL; i++) {
-		cmd = g_strdup_printf ("%s systemctl %s %s", systemd_run, action, systemd_services[i]);
+		gchar *argv[] = { "systemctl", "--no-block", (gchar *)action,
+		                  (gchar *)systemd_services[i], NULL };
 
-		g_shell_parse_argv (cmd, NULL, &argv, NULL);
-
-		ret = g_spawn_async (NULL, argv, NULL, G_SPAWN_DO_NOT_REAP_CHILD, NULL, NULL, NULL, &error);
+		ret = g_spawn_async (NULL, argv, NULL, G_SPAWN_SEARCH_PATH, NULL, NULL, NULL, &error);
 		if (!ret) {
-			g_warning ("[LoginWindow] Couldn't spawn %s: %s", cmd, error->message);
-			g_error_free (error);
+			g_warning ("[LoginWindow] Couldn't spawn systemctl %s %s: %s",
+			           action, systemd_services[i], error->message);
+			g_clear_error (&error);
 		}
-
-		g_free (cmd);
-		g_strfreev (argv);
 	}
 
 	return ret;
