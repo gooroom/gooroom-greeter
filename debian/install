@@ -1,1 +1,1 @@
-debian/gooroom-greeter.pkla /var/lib/polkit-1/localauthority/10-vendor.d/
+debian/gooroom-greeter.rules usr/share/polkit-1/rules.d/
