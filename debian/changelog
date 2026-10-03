@@ -1,3 +1,10 @@
+gooroom-greeter (5.1.0+grm5u1) gooroom-5.0; urgency=medium
+
+  * [#1302] Apply the login screen polkit policy again: polkit 126 no longer reads .pkla files, so it is now shipped as JS rules, and unit control is limited to the screen rotation services.
+  * [#1465] Match the Korean retype-password prompt with PAM so the password change step is recognised.
+
+ -- jongkyung.woo <jkwoo@gooroom.kr>  Sat, 03 Oct 2026 20:13:34 +0900
+
 gooroom-greeter (5.0.0+grm5u1) gooroom-5.0; urgency=medium
 
   * local package: Release for gooroom-5.0
