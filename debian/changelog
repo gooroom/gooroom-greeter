@@ -1,3 +1,10 @@
+gooroom-greeter (4.3.0+grm4u1) unstable; urgency=medium
+
+  * [#1471] Limit the login screen's systemd control to restarting and stopping the screen rotation services; it could previously manage any unit.
+  * [#1472] Match the Korean retype-password prompt with PAM so the password change step is recognised.
+
+ -- Gooroom Autobuilder <jenkins@gooroom.kr>  Sat, 03 Oct 2026 22:34:48 +0900
+
 gooroom-greeter (4.2.0+grm4u1) unstable; urgency=medium
 
   [ cjheo ]
